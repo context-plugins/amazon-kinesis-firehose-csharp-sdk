@@ -12,6 +12,7 @@ Accessor: `client.Operations` · Source: `src/AmazonKinesisFirehose/Api/Operatio
 - **Signature**: `ListTagsForDeliveryStream(ListTagsForDeliveryStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListTagsForDeliveryStreamError>> ListTagsForDeliveryStreamAsResult(ListTagsForDeliveryStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListTagsForDeliveryStreamError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.Operations` · Source: `src/AmazonKinesisFirehose/Api/Operatio
 - **Signature**: `StartDeliveryStreamEncryption(StartDeliveryStreamEncryptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, StartDeliveryStreamEncryptionError>> StartDeliveryStreamEncryptionAsResult(StartDeliveryStreamEncryptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartDeliveryStreamEncryptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.Operations` · Source: `src/AmazonKinesisFirehose/Api/Operatio
 - **Signature**: `StopDeliveryStreamEncryption(StopDeliveryStreamEncryptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, StopDeliveryStreamEncryptionError>> StopDeliveryStreamEncryptionAsResult(StopDeliveryStreamEncryptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StopDeliveryStreamEncryptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

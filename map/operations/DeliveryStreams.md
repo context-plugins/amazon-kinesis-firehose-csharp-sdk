@@ -12,6 +12,7 @@ Accessor: `client.DeliveryStreams` · Source: `src/AmazonKinesisFirehose/Api/Del
 - **Signature**: `CreateDeliveryStream(CreateDeliveryStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreateDeliveryStreamError>> CreateDeliveryStreamAsResult(CreateDeliveryStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateDeliveryStreamError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.DeliveryStreams` · Source: `src/AmazonKinesisFirehose/Api/Del
 - **Signature**: `DeleteDeliveryStream(DeleteDeliveryStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteDeliveryStreamError>> DeleteDeliveryStreamAsResult(DeleteDeliveryStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteDeliveryStreamError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.DeliveryStreams` · Source: `src/AmazonKinesisFirehose/Api/Del
 - **Signature**: `DescribeDeliveryStream(DescribeDeliveryStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeDeliveryStreamError>> DescribeDeliveryStreamAsResult(DescribeDeliveryStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeDeliveryStreamError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -57,6 +60,7 @@ Accessor: `client.DeliveryStreams` · Source: `src/AmazonKinesisFirehose/Api/Del
 - **Signature**: `ListDeliveryStreams(ListDeliveryStreamsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> ListDeliveryStreamsAsResult(ListDeliveryStreamsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -70,6 +74,7 @@ Accessor: `client.DeliveryStreams` · Source: `src/AmazonKinesisFirehose/Api/Del
 - **Signature**: `PutRecord(PutRecordRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PutRecordError>> PutRecordAsResult(PutRecordRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutRecordError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -85,6 +90,7 @@ Accessor: `client.DeliveryStreams` · Source: `src/AmazonKinesisFirehose/Api/Del
 - **Signature**: `PutRecordBatch(PutRecordBatchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PutRecordBatchError>> PutRecordBatchAsResult(PutRecordBatchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutRecordBatchError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -100,6 +106,7 @@ Accessor: `client.DeliveryStreams` · Source: `src/AmazonKinesisFirehose/Api/Del
 - **Signature**: `TagDeliveryStream(TagDeliveryStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, TagDeliveryStreamError>> TagDeliveryStreamAsResult(TagDeliveryStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<TagDeliveryStreamError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -115,6 +122,7 @@ Accessor: `client.DeliveryStreams` · Source: `src/AmazonKinesisFirehose/Api/Del
 - **Signature**: `UntagDeliveryStream(UntagDeliveryStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UntagDeliveryStreamError>> UntagDeliveryStreamAsResult(UntagDeliveryStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UntagDeliveryStreamError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -130,6 +138,7 @@ Accessor: `client.DeliveryStreams` · Source: `src/AmazonKinesisFirehose/Api/Del
 - **Signature**: `UpdateDestination(UpdateDestinationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdateDestinationError>> UpdateDestinationAsResult(UpdateDestinationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateDestinationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

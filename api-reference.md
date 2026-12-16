@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -51,6 +51,29 @@ catch (ApiException<CreateDeliveryStreamError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DeliveryStreams.CreateDeliveryStreamAsResult(new CreateDeliveryStreamRequest
+{
+    XAmzTarget = XAmzTarget.Firehose20150804CreateDeliveryStream,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -69,6 +92,8 @@ catch (ApiException<CreateDeliveryStreamError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonKinesisFirehose/Core/Exceptions/ApiException.cs)&lt;[CreateDeliveryStreamError](src/AmazonKinesisFirehose/Errors/CreateDeliveryStreamError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateDeliveryStreamError&gt;&gt; CreateDeliveryStreamAsResult(CreateDeliveryStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -119,6 +144,29 @@ catch (ApiException<DeleteDeliveryStreamError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DeliveryStreams.DeleteDeliveryStreamAsResult(new DeleteDeliveryStreamRequest
+{
+    XAmzTarget = XAmzTargetDeleteDeliveryStream.Firehose20150804DeleteDeliveryStream,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -137,6 +185,8 @@ catch (ApiException<DeleteDeliveryStreamError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonKinesisFirehose/Core/Exceptions/ApiException.cs)&lt;[DeleteDeliveryStreamError](src/AmazonKinesisFirehose/Errors/DeleteDeliveryStreamError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteDeliveryStreamError&gt;&gt; DeleteDeliveryStreamAsResult(DeleteDeliveryStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -187,6 +237,29 @@ catch (ApiException<DescribeDeliveryStreamError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DeliveryStreams.DescribeDeliveryStreamAsResult(new DescribeDeliveryStreamRequest
+{
+    XAmzTarget = XAmzTargetDescribeDeliveryStream.Firehose20150804DescribeDeliveryStream,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -205,6 +278,8 @@ catch (ApiException<DescribeDeliveryStreamError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonKinesisFirehose/Core/Exceptions/ApiException.cs)&lt;[DescribeDeliveryStreamError](src/AmazonKinesisFirehose/Errors/DescribeDeliveryStreamError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeDeliveryStreamError&gt;&gt; DescribeDeliveryStreamAsResult(DescribeDeliveryStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -252,6 +327,26 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DeliveryStreams.ListDeliveryStreamsAsResult(new ListDeliveryStreamsRequest
+{
+    XAmzTarget = XAmzTargetListDeliveryStreams.Firehose20150804ListDeliveryStreams,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -270,6 +365,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonKinesisFirehose/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonKinesisFirehose/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; ListDeliveryStreamsAsResult(ListDeliveryStreamsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -320,6 +417,29 @@ catch (ApiException<PutRecordError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DeliveryStreams.PutRecordAsResult(new PutRecordRequest
+{
+    XAmzTarget = XAmzTargetPutRecord.Firehose20150804PutRecord,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -338,6 +458,8 @@ catch (ApiException<PutRecordError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonKinesisFirehose/Core/Exceptions/ApiException.cs)&lt;[PutRecordError](src/AmazonKinesisFirehose/Errors/PutRecordError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutRecordError&gt;&gt; PutRecordAsResult(PutRecordRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -388,6 +510,29 @@ catch (ApiException<PutRecordBatchError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DeliveryStreams.PutRecordBatchAsResult(new PutRecordBatchRequest
+{
+    XAmzTarget = XAmzTargetPutRecordBatch.Firehose20150804PutRecordBatch,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -406,6 +551,8 @@ catch (ApiException<PutRecordBatchError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonKinesisFirehose/Core/Exceptions/ApiException.cs)&lt;[PutRecordBatchError](src/AmazonKinesisFirehose/Errors/PutRecordBatchError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutRecordBatchError&gt;&gt; PutRecordBatchAsResult(PutRecordBatchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -456,6 +603,29 @@ catch (ApiException<TagDeliveryStreamError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DeliveryStreams.TagDeliveryStreamAsResult(new TagDeliveryStreamRequest
+{
+    XAmzTarget = XAmzTargetTagDeliveryStream.Firehose20150804TagDeliveryStream,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -474,6 +644,8 @@ catch (ApiException<TagDeliveryStreamError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonKinesisFirehose/Core/Exceptions/ApiException.cs)&lt;[TagDeliveryStreamError](src/AmazonKinesisFirehose/Errors/TagDeliveryStreamError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, TagDeliveryStreamError&gt;&gt; TagDeliveryStreamAsResult(TagDeliveryStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -524,6 +696,29 @@ catch (ApiException<UntagDeliveryStreamError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DeliveryStreams.UntagDeliveryStreamAsResult(new UntagDeliveryStreamRequest
+{
+    XAmzTarget = XAmzTargetUntagDeliveryStream.Firehose20150804UntagDeliveryStream,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -542,6 +737,8 @@ catch (ApiException<UntagDeliveryStreamError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonKinesisFirehose/Core/Exceptions/ApiException.cs)&lt;[UntagDeliveryStreamError](src/AmazonKinesisFirehose/Errors/UntagDeliveryStreamError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UntagDeliveryStreamError&gt;&gt; UntagDeliveryStreamAsResult(UntagDeliveryStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -592,6 +789,29 @@ catch (ApiException<UpdateDestinationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DeliveryStreams.UpdateDestinationAsResult(new UpdateDestinationRequest
+{
+    XAmzTarget = XAmzTargetUpdateDestination.Firehose20150804UpdateDestination,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -610,6 +830,8 @@ catch (ApiException<UpdateDestinationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonKinesisFirehose/Core/Exceptions/ApiException.cs)&lt;[UpdateDestinationError](src/AmazonKinesisFirehose/Errors/UpdateDestinationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateDestinationError&gt;&gt; UpdateDestinationAsResult(UpdateDestinationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -664,6 +886,29 @@ catch (ApiException<ListTagsForDeliveryStreamError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListTagsForDeliveryStreamAsResult(new ListTagsForDeliveryStreamRequest
+{
+    XAmzTarget = XAmzTargetAmazonKinesisFirehoseOperationsApi.Firehose20150804ListTagsForDeliveryStream,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -682,6 +927,8 @@ catch (ApiException<ListTagsForDeliveryStreamError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonKinesisFirehose/Core/Exceptions/ApiException.cs)&lt;[ListTagsForDeliveryStreamError](src/AmazonKinesisFirehose/Errors/ListTagsForDeliveryStreamError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListTagsForDeliveryStreamError&gt;&gt; ListTagsForDeliveryStreamAsResult(ListTagsForDeliveryStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -732,6 +979,29 @@ catch (ApiException<StartDeliveryStreamEncryptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StartDeliveryStreamEncryptionAsResult(new StartDeliveryStreamEncryptionRequest
+{
+    XAmzTarget = XAmzTargetStartDeliveryStreamEncryption.Firehose20150804StartDeliveryStreamEncryption,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -750,6 +1020,8 @@ catch (ApiException<StartDeliveryStreamEncryptionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonKinesisFirehose/Core/Exceptions/ApiException.cs)&lt;[StartDeliveryStreamEncryptionError](src/AmazonKinesisFirehose/Errors/StartDeliveryStreamEncryptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StartDeliveryStreamEncryptionError&gt;&gt; StartDeliveryStreamEncryptionAsResult(StartDeliveryStreamEncryptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -800,6 +1072,29 @@ catch (ApiException<StopDeliveryStreamEncryptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StopDeliveryStreamEncryptionAsResult(new StopDeliveryStreamEncryptionRequest
+{
+    XAmzTarget = XAmzTargetStopDeliveryStreamEncryption.Firehose20150804StopDeliveryStreamEncryption,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -818,6 +1113,8 @@ catch (ApiException<StopDeliveryStreamEncryptionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonKinesisFirehose/Core/Exceptions/ApiException.cs)&lt;[StopDeliveryStreamEncryptionError](src/AmazonKinesisFirehose/Errors/StopDeliveryStreamEncryptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StopDeliveryStreamEncryptionError&gt;&gt; StopDeliveryStreamEncryptionAsResult(StopDeliveryStreamEncryptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
